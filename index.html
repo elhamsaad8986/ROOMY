@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أوضتنا بشكل جديد</title>
+<meta name="claude:search" content="مخطط تفاعلي لأوضة نوم صغيرة لبنتين مرسوم بالبلاط: ترتيبات مختلفة للسراير والمكتب مع حساب الأرض الفاضية في كل ترتيب، ووضع تسحبي فيه القطع بنفسك. فيه كمان تجربة ألوان ستارة قطيفة، واقتراحات مشتريات اختيارية بأسعار تقريبية، وخطوات تنفيذ. شبه room planner أو مخطط أثاث.">
+<link href="cairo.css" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#5b2d63">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="أوضتنا">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf6f8,#1c1320);--card:light-dark(#fff,#271b2c);--ink:light-dark(#2a1730,#f3e8f1);--mute:light-dark(#6e5a72,#bba9be);--plum:light-dark(#5b2d63,#d7a8df);--rose:light-dark(#b0577f,#f08bb8);--line:light-dark(#e6d7e2,#3f2f45);--floor:light-dark(#f1e4d2,#3a2e28);--wall:light-dark(#4a3a4e,#cbb9cf);--free:light-dark(#9fd8b0,#2f6b45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Cairo,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.2;margin:0 0 .4em}h2{font-size:clamp(24px,5vw,34px);color:var(--plum)}
+section{padding:28px 16px;max-width:1100px;margin:auto}
+button,input{font:inherit}button{cursor:pointer}
+.btn{min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--plum);background:transparent;color:var(--plum);font-weight:600}
+.btn.on{background:var(--plum);color:var(--bg)}
+.note{font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--plum);color:var(--bg);padding:26px 16px 18px}
+header div{max-width:1100px;margin:auto}
+header h1{font-size:clamp(30px,7vw,48px);font-weight:800}
+header p{margin:0;opacity:.9;max-width:62ch}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:8px 12px;max-width:1100px;margin:auto}
+nav a{flex:none;padding:8px 14px;border-radius:20px;color:var(--plum);text-decoration:none;font-weight:600;font-size:15px;background:var(--card);border:1px solid var(--line)}
+</style>
+<header><div>
+<h1>أوضتنا بشكل جديد</h1>
+<p>الأوضة 9×7 بلاطات (4.5×3.5 متر)، مرسومة بالبلاط زي ما قستيها. كل مربع في الرسمة = بلاطة 50 سم. والأخضر الفاتح هو الأرض الفاضية اللي تقدروا تمشوا فيها.</p>
+</div></header>
+<nav><div class="scroll">
+<a href="#plan">الترتيبات</a><a href="#curtain">لون الستارة</a><a href="#shop">اقتراحات للشرا</a><a href="#free">من غير فلوس</a><a href="#steps">الخطوات</a>
+</div></nav>
+
+<style>
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.planwrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:760px){.planwrap{grid-template-columns:minmax(0,1fr)}}
+#svg{width:100%;height:auto;background:var(--card);border-radius:18px;border:1px solid var(--line);touch-action:none;display:block}
+#svg .pc{cursor:pointer}#svg text{font-family:Cairo,sans-serif;pointer-events:none}
+.info{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.info h3{color:var(--rose);font-size:20px}
+.meter{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:6px 0 12px}
+.meter b{font-size:30px;color:var(--plum);line-height:1}
+.pc-list{padding-inline-start:20px;margin:6px 0}
+.pro{color:light-dark(#2f7a4a,#8fdcaa)}.con{color:var(--rose)}
+.tools{display:none;gap:8px;flex-wrap:wrap;margin-top:10px}.tools.show{display:flex}
+#warn{color:var(--rose);font-weight:700}#rst{display:none}.mine #rst{display:inline-block}
+</style>
+<section id="plan">
+<h2>الترتيبات</h2>
+<p>دوسي على كل ترتيب وقارني الأرض الفاضية فيه. ولو سحبتي أي قطعة في أي ترتيب، هيتحول لنسختك وتقدري تحركي وتلفّي كل حاجة 360 درجة.</p>
+<div class="modes" id="modes"></div>
+<div class="planwrap">
+<div>
+<svg id="svg" aria-label="رسمة الأوضة بالبلاط من فوق"></svg>
+<p class="note">الشباك فوق، والباب تحت على الشمال قدام رجل سريرك، والبلكونة على اليمين. المقاسات بالبلاطة، يعني ممكن تختلف 10 أو 20 سم.</p>
+</div>
+<div class="info">
+<h3 id="it"></h3>
+<div class="meter"><b id="fr"></b><span>أرض فاضية</span><span class="note" id="frd"></span></div>
+<p id="warn"></p>
+<div id="ib"></div>
+<div class="tools" id="tools">
+<button class="btn" id="rr" aria-label="لف 15 درجة">↻ 15°</button>
+<button class="btn" id="rl" aria-label="لف عكس 15 درجة">↺ 15°</button>
+<button class="btn" id="r90">لفّة ربع (90°)</button>
+<label style="flex:1 1 100%;display:flex;gap:10px;align-items:center">الزاوية <input type="range" id="ang" min="0" max="359" step="1" value="0" style="flex:1;min-height:44px"> <b id="angv">0°</b></label>
+</div>
+<button class="btn" id="rst" style="margin-top:10px">رجّعي نسختك لأول الترتيب</button>
+</div>
+</div>
+</section>
+
+<style>
+#curtain .cw{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:760px){#curtain .cw{grid-template-columns:minmax(0,1fr)}}
+#csvg{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);display:block}
+.sw{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 12px}
+.sw button{width:52px;height:52px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1.5px var(--line)}
+.sw button.on{box-shadow:0 0 0 3px var(--plum)}
+.tag{display:inline-block;background:var(--rose);color:#fff;border-radius:8px;padding:0 8px;font-size:13px;margin-inline-start:6px}
+</style>
+<section id="curtain">
+<h2>لون الستارة القطيفة</h2>
+<div class="cw">
+<svg id="csvg" viewBox="0 0 400 300" aria-label="رسمة الشباك والسرير بالستارة"></svg>
+<div>
+<div class="sw" id="sw"></div>
+<h3 id="cn"></h3>
+<p id="cd"></p>
+<label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="sheer" checked style="width:22px;height:22px"> ستارة شيفون أبيض خفيفة ورا القطيفة</label>
+<p class="note">في الأوضة الضيقة: علّقي الماسورة أعلى من الشباك بحوالي 20 سم، والستارة تنزل لحد الأرض، ومن غير الكرانيش اللي فوق. كده الحيطة بتبان أطول والأوضة أوسع.</p>
+</div>
+</div>
+</section>
+
+<style>
+.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.item input{width:24px;height:24px;margin-top:4px}
+.item b{display:block}.item small{color:var(--mute);display:block;font-size:14px}
+.item a{color:var(--rose);font-size:14px}
+.pr{font-weight:800;color:var(--plum);white-space:nowrap;text-align:left}
+.total{position:sticky;bottom:0;background:var(--plum);color:var(--bg);border-radius:14px;padding:12px 16px;margin-top:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-weight:700}
+.grp{margin-top:18px;color:var(--rose);font-size:18px}
+</style>
+<section id="shop">
+<h2>اقتراحات للشرا (اختيارية)</h2>
+<p>الترتيب أ شغال بالعفش اللي عندكم. لو مجبتوش مكتب، الترابيزة النص دايرة هتفضل مكانها. دي اقتراحات بس، علّمي على اللي الميزانية تسمح بيه والمجموع هيتحسب تحت. الأسعار من مواقع مصرية وقت ما دورت، وممكن تتغير.</p>
+<div id="shopl"></div>
+<div class="total"><span>المجموع التقريبي للي علّمتي عليه</span><span id="tot"></span></div>
+<p class="note">ممكن تسألي نجار في المنصورة يعملك مكتب 150×50 على المقاس بالظبط، وتقارني سعره بالجاهز. ولو هتفصّلي الستاير، سوق الخواجات في شارع بورسعيد فيه محلات قماش كتير.</p>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.cards div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.cards b{color:var(--plum)}
+</style>
+<section id="free">
+<h2>توسيعة من غير فلوس</h2>
+<div class="cards" id="freel"></div>
+</section>
+
+<style>
+#stepsl{list-style:none;padding:0;display:grid;gap:8px}
+#stepsl label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer}
+#stepsl input{width:24px;height:24px;margin-top:3px}
+#stepsl b{color:var(--plum)}
+#stepsl input:checked+span{opacity:.5;text-decoration:line-through}
+footer{text-align:center;padding:24px 16px 40px;color:var(--mute);font-size:14px}
+</style>
+<section id="steps">
+<h2>نبدأ منين؟ بالترتيب</h2>
+<ol id="stepsl"></ol>
+</section>
+<footer>العلامات اللي بتعمليها في الصفحة بتتحفظ على نفس الموبايل.</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const W=450,H=350,T=50; // cm, tile 50
+const C={a:'#5b2d63',b:'#a77fc4',wood:'#5a2e26',blue:'#7fc4dc',desk:'#c9a27a',chair:'#d9a45b',arm:'#b23a48'};
+const P=(id,n,x,y,w,h,c,t,d,o={})=>({id,n,x,y,w,h,c,t,d,...o});
+// shared fixed pieces
+const dresser=P('dresser','التسريحة',110,300,175,50,C.wood,'#fff','التسريحة على الحيطة اللي قصاد الشباك، والمراية بتعكس الشباك.');
+const night=P('night','كومودينو',300,300,50,50,C.wood,'#fff','كومودينو حبيبة، بلاطة واحدة.');
+const cab=P('cab','الدولاب',400,250,50,100,C.blue,'#000','دولاب الكتب، بلاطتين على حيطة البلكونة.');
+const L={
+ now:{t:'دلوقتي',ps:[
+  P('herBed','سريرك',0,0,150,250,C.a,'#fff','3×5 بلاطات. راسه تحت الشباك.'),
+  P('sisBed','سرير حبيبة',300,0,150,250,C.b,'#fff','3×5 بلاطات. بينه وبين سريرك 3 بلاطات (150 سم).'),
+  P('table','الترابيزة',155,0,125,60,'#222','#fff','الترابيزة النص دايرة، 125 سم تقريبًا. بينها وبين سرير حبيبة حتة صغيرة.',{half:1}),
+  P('fchair','كرسي',195,70,45,45,C.chair,'#000','كرسيك الخشب اللي بيتطبق.'),
+  P('arm','الفوتيه',205,240,60,60,C.arm,'#fff','فوتيه حبيبة أبو المخدة الحمرا، قدام التسريحة.'),
+  {...dresser},{...night},{...cab}],
+  d:'<p>ده الوضع الحالي بمقاساتك. الفوتيه واقف في نص الحتة الوحيدة اللي الواحد بيمشي فيها، بين رجل السراير والتسريحة.</p>'},
+ a:{t:'الترتيب أ: السراير مكانها + مكتب 150',rec:1,ps:[
+  P('herBed','سريرك',0,0,150,250,C.a,'#fff','مكانه زي ما هو. السرير لازق في الحيطة، فده أكتر مكان بيوفّر أرض.'),
+  P('sisBed','سرير حبيبة',300,0,150,250,C.b,'#fff','مكانه زي ما هو، لازق في حيطة البلكونة.'),
+  P('desk','مكتب 150×50',150,0,150,50,C.desk,'#000','مكتب 150 سم بيملا المسافة بين السريرين بالظبط، من سرير لسرير. يكفي انتي وحبيبة تقعدوا جنب بعض، كل واحدة 75 سم. والشنط تتحط تحته.',{k:1}),
+  P('c1','كرسيك',165,55,45,45,C.chair,'#000','كرسيك، وبيدخل تحت المكتب لما تخلصي.'),
+  P('c2','كرسي حبيبة',240,55,45,45,C.chair,'#000','كرسي عادي من البيت لحبيبة بدل الفوتيه. لما يدخل تحت المكتب، الأرض بتفضى.',{k:1}),
+  {...dresser},{...night},{...cab}],
+  d:'<p><b>ده اللي أنصح بيه.</b> لما قارنت الترتيبات، لقيت إن الأرض الفاضية تقريبًا هي هي في التلاتة، لأن نفس العفش بياخد نفس المساحة مهما اتحرك. اللي بيفرق هو شكل الفاضي. هنا كل سرير لازق في حيطة، والفاضي كله ممر واحد في النص، والمكتب على حيطة. والتوسيعة الحقيقية جاية من إن الفوتيه يطلع والترابيزة تتشال.</p><ul class="pc-list"><li class="pro">كل واحدة بتنزل من سريرها من ناحية المكتب، والنوم زي ما هو.</li><li class="pro">المكتب على الحيطة تحت حتة الفلين، فتقدري تعلّقي فوقه رف أو فلين.</li><li class="pro">مفيش حاجة في طريق الباب.</li><li class="con">لازم المكتب يبقى 150 سم بالظبط أو أقل شوية، فقيسي المسافة بالمتر قبل ما تشتري.</li></ul>'},
+ b:{t:'الترتيب ب: سرير حبيبة بالعرض',ps:[
+  P('herBed','سريرك',0,0,150,250,C.a,'#fff','مكانه.'),
+  P('sisBed','سرير حبيبة',200,0,250,150,C.b,'#fff','اتلف بالعرض تحت حيطة الشباك، وراسه على حيطة البلكونة.'),
+  P('desk','مكتب 150×50',300,150,150,50,C.desk,'#000','المكتب ضهره في جنب سرير حبيبة، مش في حيطة.',{k:1}),
+  P('c1','كرسي',320,205,45,45,C.chair,'#000','الكرسي قدام المكتب، ومزنوق قدام الدولاب.'),
+  {...dresser},{...night},{...cab}],
+  d:'<p>الأرض الفاضية تقريبًا زي أ، بس متقسمة بشكل أوحش:</p><ul class="pc-list"><li class="pro">فيه حتة واسعة شوية قدام الباب.</li><li class="con">ضهر المكتب في السرير، فمش هينفع تعلّقي فوقه رف ولا فلين.</li><li class="con">الكرسي مزنوق بين المكتب والدولاب، والدولاب هيبقى صعب يتفتح.</li><li class="con">راس حبيبة لازقة في البلكونة، وده برد في الشتا.</li></ul>'},
+ c:{t:'الترتيب ج: السريرين جنب بعض',ps:[
+  P('herBed','سريرك',0,0,150,250,C.a,'#fff','مكانه.'),
+  P('sisBed','سرير حبيبة',200,0,150,250,C.b,'#fff','قرّب ناحية سريرك، وبينهم بلاطة واحدة.'),
+  P('desk','مكتب 150×50',400,0,50,150,C.desk,'#000','المكتب على حيطة البلكونة.',{k:1}),
+  P('c1','كرسي',352,40,45,45,C.chair,'#000','الكرسي في ممر 50 سم بس.'),
+  {...dresser},{...night},{...cab}],
+  d:'<p>الأرض الفاضية تقريبًا زي أ، بس:</p><ul class="pc-list"><li class="con">بين السريرين 50 سم بس، فكل واحدة هتنزل من سريرها بالعافية.</li><li class="con">الكرسي في ممر 50 سم، وده ضيق قوي على القعدة.</li><li class="con">مكتب لواحدة بس.</li><li class="pro">الحتة اللي قدام التسريحة بتفضى شوية.</li></ul><p>علشان كده مش بنصح بيه، بس حطيته عشان تشوفي الفرق.</p>'}
+};
+L.d={t:'الترتيب د: السريرين بالعرض (فكرتك)',ps:[
+  P('dresser','التسريحة',0,0,50,175,C.wood,'#fff','التسريحة لازم تتنقل على الحيطة الشمال، جنب الشباك. لو فضلت تحت، سريرك هيبقى لازق فيها ومحدش هيوصلها.'),
+  P('desk','مكتب 150×50',50,0,150,50,C.desk,'#000','المكتب تحت الشباك على طول، والنور الطبيعي هيبقى على المكتب وانتي بتذاكري.',{k:1}),
+  P('c1','كرسيك',75,55,45,45,C.chair,'#000','كرسيك.'),
+  P('c2','كرسي حبيبة',145,55,45,45,C.chair,'#000','كرسي حبيبة.'),
+  P('sisBed','سرير حبيبة',200,0,250,150,C.b,'#fff','بالعرض جنب الشباك، زي رسمتك. راسها ناحية حيطة البلكونة.'),
+  P('herBed','سريرك',100,200,250,150,C.a,'#fff','بالعرض تحت سرير حبيبة، بس بيبدأ بعد بلاطتين من الحيطة الشمال عشان الباب يفتح. لو زقّيتيه للحيطة هيظهرلك تحذير الباب.'),
+  P('night','كومودينو',350,300,50,50,C.wood,'#fff','الكومودينو اتنقل جنب راس سريرك.'),
+  P('cab','الدولاب',400,250,50,100,C.blue,'#000','الدولاب مكانه.')],
+  d:'<p>دي رسمتك بعد ما ظبطتها على المقاسات. الأوضة عمقها 7 بلاطات، والسريرين بالعرض بياخدوا 6 بلاطات منهم. فالتسريحة مش هتلاقي مكان تحت، ولازم تتنقل.</p><ul class="pc-list"><li class="pro">المكتب تحت الشباك، وده أحلى مكان للمذاكرة.</li><li class="pro">فيه حتة فاضية مربعة قدام المكتب والباب.</li><li class="con">التسريحة تقيلة وهتتنقل للحيطة الشمال، يعني محتاجة اتنين يشيلوها.</li><li class="con">بين السريرين 50 سم بس، يعني ممر لواحدة.</li><li class="con">سريرك مش هيبقى لازق في الحيطة الشمال، لأن لو اتزق الباب مش هيفتح.</li></ul>'};
+let mode='a',sel=null,custom=null,src='a';
+function pieces(){return mode==='mine'?custom:L[mode].ps}
+
+$('modes').innerHTML=[['a','أ (مُرشّح)'],['b','ب'],['c','ج'],['d','د (فكرتك)'],['now','دلوقتي'],['mine','جربي بنفسك']].map(([m,t])=>`<button class="btn" data-m="${m}">${t}</button>`).join('');
+
+const ns='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e}
+function lab(p,x,y,t,sz,f,r){const e=el('text',{x,y,'text-anchor':'middle','font-size':sz,'font-weight':700,fill:f,transform:r?`rotate(${r} ${x} ${y})`:''},p);e.textContent=t;return e}
+const DOOR={x:0,y:250,w:100,h:100};
+const inP=(p,x,y)=>{const r=(p.r||0)*Math.PI/180,cx=p.x+p.w/2,cy=p.y+p.h/2,dx=x-cx,dy=y-cy,c=Math.cos(r),s=Math.sin(r),u=dx*c+dy*s,v=-dx*s+dy*c;return Math.abs(u)<p.w/2-.5&&Math.abs(v)<p.h/2-.5};
+const occ=ps=>ps.filter(p=>!/^c\d|fchair/.test(p.id));
+const CELLS=[];for(let x=12.5;x<W;x+=25)for(let y=12.5;y<H;y+=25)CELLS.push([x,y]);
+const FINE=[];for(let x=6.25;x<W;x+=12.5)for(let y=6.25;y<H;y+=12.5)FINE.push([x,y]);
+function freeArea(ps){ps=occ(ps);return CELLS.filter(([x,y])=>!ps.some(p=>inP(p,x,y))).length*.0625}
+function corners(p){const r=(p.r||0)*Math.PI/180,cx=p.x+p.w/2,cy=p.y+p.h/2,c=Math.cos(r),s=Math.sin(r);return[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[cx+a*p.w/2*c-b*p.h/2*s,cy+a*p.w/2*s+b*p.h/2*c])}
+function problems(ps){const o=occ(ps),w=[];
+ const dr=ps.filter(p=>FINE.some(([x,y])=>x<DOOR.w&&y>DOOR.y&&inP(p,x,y)));if(dr.length)w.push('⚠ '+dr.map(p=>p.n).join(' و')+' في فتحة الباب، والباب مش هيتفتح.');
+ const ov=new Set();FINE.forEach(([x,y])=>{const h=o.filter(p=>inP(p,x,y));if(h.length>1)h.forEach(p=>ov.add(p.n))});if(ov.size)w.push('⚠ راكبين على بعض: '+[...ov].join(' و')+'.');
+ const out=ps.filter(p=>corners(p).some(([x,y])=>x<-3||y<-3||x>W+3||y>H+3));if(out.length)w.push('⚠ '+out.map(p=>p.n).join(' و')+' طالع برة الحيطة.');
+ return w}
+function draw(){
+ const s=$('svg');s.innerHTML='';s.setAttribute('viewBox',`-34 -34 ${W+68} ${H+68}`);
+ const ps=pieces();
+ el('rect',{x:0,y:0,width:W,height:H,fill:'var(--floor)'},s);
+ const oc=occ(ps);CELLS.forEach(([x,y])=>{if(!oc.some(p=>inP(p,x,y)))el('rect',{x:x-12.5,y:y-12.5,width:25,height:25,fill:'var(--free)',opacity:.55},s)});
+ for(let x=0;x<=W;x+=T)el('line',{x1:x,y1:0,x2:x,y2:H,stroke:'var(--wall)','stroke-opacity':.18},s);
+ for(let y=0;y<=H;y+=T)el('line',{x1:0,y1:y,x2:W,y2:y,stroke:'var(--wall)','stroke-opacity':.18},s);
+ for(let i=0;i<9;i++)lab(s,i*T+25,H+26,String(i+1),11,'var(--mute)');
+ for(let i=0;i<5;i++)lab(s,W+20,i*T+29,String(i+1),11,'var(--mute)');
+ el('rect',{x:0,y:0,width:W,height:H,fill:'none',stroke:'var(--wall)','stroke-width':7},s);
+ el('rect',{x:15,y:-6,width:110,height:12,fill:'#9fd3ea',stroke:'var(--wall)','stroke-width':2},s);lab(s,70,-12,'الشباك',13,'var(--wall)');
+ el('rect',{x:W-6,y:240,width:12,height:105,fill:'#9fd3ea',stroke:'var(--wall)','stroke-width':2},s);lab(s,-14,175,'',1,'none');
+ lab(s,W+22,292,'البلكونة',11,'var(--wall)',-90);
+ el('rect',{x:0,y:H-4,width:100,height:8,fill:'var(--bg)'},s);
+ el('path',{d:`M0 ${H} L0 ${H-100} A100 100 0 0 1 100 ${H}`,fill:'#fff','fill-opacity':.25,stroke:'var(--mute)','stroke-dasharray':'5 4','stroke-width':2},s);
+ lab(s,50,H-30,'فتحة الباب',11,'var(--wall)');
+ ps.forEach((p,i)=>{
+  const cx=p.x+p.w/2,cy=p.y+p.h/2,on=sel===i,hl=p.k&&mode!=='mine';
+  const g=el('g',{class:'pc','data-i':i,tabindex:0,role:'button','aria-label':p.n,transform:`rotate(${p.r||0} ${cx} ${cy})`},s);
+  const st={fill:p.c,stroke:on?'#ff2a8a':hl?'#b0577f':'#0004','stroke-width':on?5:hl?3:1.5};
+  if(p.half)el('path',{d:`M${p.x} ${p.y} h${p.w} a${p.w/2} ${p.h} 0 0 1 ${-p.w} 0z`,...st},g);
+  else el('rect',{x:p.x,y:p.y,width:p.w,height:p.h,rx:6,...st,'stroke-dasharray':hl&&!on?'7 4':''},g);
+  if(/Bed/.test(p.id)){const v=p.h>p.w;el('rect',v?{x:p.x+6,y:p.y+6,width:p.w-12,height:34,rx:7,fill:'#fff',opacity:.5}:{x:p.x+p.w-40,y:p.y+6,width:34,height:p.h-12,rx:7,fill:'#fff',opacity:.5},g)}
+  const small=Math.min(p.w,p.h)<55,vert=p.h>p.w*1.6&&p.w<60,ang=((p.r||0)%360+360)%360,flip=ang>90&&ang<270;
+  lab(g,cx,cy+5,p.n,small?10:14,p.t,(vert?-90:0)+(flip?180:0));
+ });
+}
+
+function info(){
+ const ps=pieces(),fa=freeArea(ps),base=freeArea(L.now.ps);
+ $('fr').textContent=fa.toFixed(1)+' م²';
+ const d=fa-base;$('frd').textContent=mode==='now'?'من 15.75 م² مساحة الأوضة':(d>=0?'+':'')+d.toFixed(1)+' م² عن دلوقتي';
+ $('warn').innerHTML=problems(ps).join('<br>');
+ $('tools').classList.toggle('show',mode==='mine'&&sel!=null);if(mode==='mine'&&sel!=null&&ps[sel])$('ang').value=((ps[sel].r||0)%360+360)%360,$('angv').textContent=$('ang').value+'°';
+ if(sel!=null&&ps[sel]){$('it').textContent=ps[sel].n;$('ib').innerHTML='<p>'+ps[sel].d+'</p><p class="note">المقاس: '+(ps[sel].w/T)+' × '+(ps[sel].h/T)+' بلاطة. '+(mode==='mine'?'اسحبيها لأي مكان، ولفّيها من تحت.':'اسحبيها وهتتحول لنسختك وتقدري تحركي كل حاجة.')+'</p>';return}
+ if(mode==='mine'){$('it').textContent='جربي بنفسك';$('ib').innerHTML='<p>دي نسختك. اسحبي أي قطعة بصباعك وهي بتتحرك نص بلاطة نص بلاطة، ودوسي عليها عشان تلفّيها أي زاوية لحد 360 درجة. الشباك والبلكونة والباب ثابتين. الأرض الفاضية بتتحسب وانتي بتحركي (الكراسي مش محسوبة، لأنها بتدخل تحت المكتب)، ولو حاجة دخلت في فتحة الباب هيظهرلك تحذير.</p>';return}
+ $('it').textContent=L[mode].t;$('ib').innerHTML=L[mode].d;
+}
+function setMode(m){document.body.classList.toggle('mine',m==='mine');mode=m;sel=null;if(m!=='mine')src=m;if(m==='mine'&&!custom)custom=load()||JSON.parse(JSON.stringify(L[src==='now'?'now':src].ps));
+ document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m));draw();info()}
+document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
+function save(){try{localStorage.setItem('room-mine3',JSON.stringify(custom))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem('room-mine3'))}catch(e){return null}}
+
+let drag=null;const svg=$('svg');
+function pt(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+svg.addEventListener('pointerdown',e=>{const g=e.target.closest('.pc');if(!g){sel=null;draw();info();return}
+ sel=+g.dataset.i;if(mode!=='mine'){document.body.classList.add('mine');custom=JSON.parse(JSON.stringify(L[mode].ps));src=mode;mode='mine';document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m==='mine'))}if(mode==='mine'){const p=custom[sel],q=pt(e);drag={dx:q.x-p.x,dy:q.y-p.y};svg.setPointerCapture(e.pointerId)}draw();info()});
+svg.addEventListener('pointermove',e=>{if(!drag||sel==null)return;const p=custom[sel],q=pt(e),sn=v=>Math.round(v/25)*25;
+ p.x=Math.max(-p.w/2,Math.min(W-p.w/2,sn(q.x-drag.dx)));p.y=Math.max(-p.h/2,Math.min(H-p.h/2,sn(q.y-drag.dy)));draw();info()});
+svg.addEventListener('pointerup',()=>{if(drag){drag=null;save()}});
+svg.addEventListener('keydown',e=>{if(e.key==='Enter'){const g=e.target.closest('.pc');if(g){sel=+g.dataset.i;draw();info()}}});
+const turn=d=>{if(sel==null||!custom[sel])return;const p=custom[sel];p.r=(((p.r||0)+d)%360+360)%360;draw();info();save()};
+$('rl').addEventListener('click',()=>turn(-15));$('rr').addEventListener('click',()=>turn(15));$('r90').addEventListener('click',()=>turn(90));
+$('ang').addEventListener('input',e=>{if(sel==null)return;custom[sel].r=+e.target.value;$('angv').textContent=e.target.value+'°';draw();$('fr').textContent=freeArea(custom).toFixed(1)+' م²';$('warn').innerHTML=problems(custom).join('<br>')});
+$('ang').addEventListener('change',()=>{save();info()});
+$('rst').addEventListener('click',()=>{custom=JSON.parse(JSON.stringify(L[src].ps));sel=null;draw();info();save()});
+
+// curtain
+const cols=[
+ {n:'موف ترابي',h:'#8e6680',r:1,d:'اختياري الأول. بيكمّل البنفسجي اللي في البطاطين من غير ما يبقى كله ليلكي زي دلوقتي، وهادي مع الخشب الغامق.'},
+ {n:'بيج كاشمير',h:'#c9b39a',r:1,d:'الأضمن، وبيخلي الأوضة الضيقة أنور وأوسع. بيمشي مع أي بطانية. عيبه إن التراب بيبان عليه أسرع شوية.'},
+ {n:'روز بودرة',h:'#d4a3a8',d:'بناتي وناعم وماشي مع بطانية حبيبة البينك.'},
+ {n:'أخضر زيتي',h:'#7d8a6a',d:'بيلقط الأخضر اللي في رخامة التسريحة. مختلف وشيك، بس محتاج جرأة.'},
+ {n:'كحلي',h:'#2f3a5a',d:'ماشي مع السجادة وبيعتّم كويس، بس هيضيّق الأوضة. مش مناسب لأوضة صغيرة.'},
+ {n:'رمادي فاتح',h:'#a9a7ac',d:'هادي، بس ممكن يبان باهت جنب الخشب الغامق.'},
+ {n:'ليلكي فاتح',h:'#c4b0da',d:'قريب من اللي عندكم دلوقتي، ومش هيبان فرق.'}
+];
+let ci=0;
+function cdraw(){const c=cols[ci],s=$('csvg'),sh=$('sheer').checked;let f='';
+ for(let i=0;i<7;i++)f+=`<rect x="${58+i*13}" y="28" width="6" height="262" fill="#000" opacity=".12"/><rect x="${250+i*13}" y="28" width="6" height="262" fill="#000" opacity=".12"/>`;
+ s.innerHTML=`<rect width="400" height="300" fill="#efe9ee"/><rect y="268" width="400" height="32" fill="#cfae84"/>
+ <rect x="120" y="50" width="160" height="150" fill="#bfe2f2"/><line x1="200" y1="50" x2="200" y2="200" stroke="#fff" stroke-width="5"/><rect x="120" y="50" width="160" height="150" fill="none" stroke="#fff" stroke-width="6"/>
+ ${sh?'<rect x="110" y="28" width="180" height="262" fill="#fff" opacity=".55"/>':''}
+ <rect x="40" y="22" width="320" height="6" rx="3" fill="#6b5a3d"/>
+ <path d="M50 28 h105 q-10 130 5 262 h-115 z" fill="${c.h}"/><path d="M350 28 h-105 q10 130 -5 262 h115 z" fill="${c.h}"/>${f}
+ <rect x="70" y="185" width="150" height="45" rx="10" fill="#4a241e"/><ellipse cx="145" cy="200" rx="40" ry="13" fill="none" stroke="#a37a3a" stroke-width="3"/>
+ <rect x="65" y="222" width="160" height="62" rx="6" fill="#4b2a63"/><rect x="80" y="214" width="55" height="22" rx="8" fill="${c.h}"/>
+ <circle cx="105" cy="250" r="4" fill="#f5d36b"/><circle cx="175" cy="262" r="5" fill="#f08bb8"/>
+ <rect x="228" y="215" width="172" height="10" fill="#c9a27a"/><rect x="232" y="225" width="6" height="50" fill="#a8825b"/><rect x="390" y="225" width="6" height="50" fill="#a8825b"/>`;
+ $('cn').innerHTML=c.n+(c.r?'<span class="tag">مُرشّح</span>':'');$('cd').textContent=c.d;
+ document.querySelectorAll('#sw button').forEach((b,i)=>b.classList.toggle('on',i===ci))}
+$('sw').innerHTML=cols.map((c,i)=>`<button style="background:${c.h}" aria-label="${c.n}"></button>`).join('');
+document.querySelectorAll('#sw button').forEach((b,i)=>b.addEventListener('click',()=>{ci=i;cdraw()}));
+$('sheer').addEventListener('change',cdraw);
+
+// shopping (optional)
+const shop=[
+ {g:'المكتب (150 سم أو أقل شوية)'},
+ {id:'d1',n:'مكتب زان 120 سم',w:'إيجي مول. أصغر من المسافة بـ 30 سم، فهيفضل حتة جنبه للشنط',a:1535,b:1535,u:'https://egmoll.com/%D9%85%D9%83%D8%AA%D8%A8-%D8%AE%D8%B4%D8%A8-%D8%B2%D8%A7%D9%86-1-%D9%85%D8%AA%D8%B1'},
+ {id:'d2',n:'مكتب MDF أبيض 140×50 (بمكتبة جنب)',w:'رنين، بسعر خاص',a:3789,b:3789,u:'https://www.raneen.com/ar/furniture/office-furniture/desk'},
+ {id:'d3',n:'مكتب MDF أبيض 150×50',w:'Kemitt',a:4462,b:4462,u:'https://kemitt.com/ar-eg/products/66449bdf2b9b905b13870576'},
+ {g:'الستاير'},
+ {id:'s3',n:'ستارة قطيفة للشباك (قطعتين، 150×270 القطعة)',w:'نون: 300 جنيه للقطعة',a:600,b:600,u:'https://www.noon.com/egypt-ar/curtain/ZFD6420CD3BFBCF94391DZ/p/'},
+ {id:'s4',n:'ستارة قطيفة للبلكونة',w:'رنين: 235–372 جنيه للقطعة 130×250',a:235,b:744,u:'https://www.raneen.com/ar/tx1111830brz-1'},
+ {g:'حاجات صغيرة'},
+ {id:'s5',n:'شماعة لاصقة 6 خطافات (للشنط، على جنب الدولاب)',w:'جوميا، من غير حفر',a:23,b:50,u:'https://www.jumia.com.eg/mlp-wall-drawers/'},
+ {id:'s7',n:'رف خشب صغير فوق المكتب (40 سم)',w:'جوميا. الرف بيرفع الكتب من على المكتب للحيطة',a:275,b:350,u:'https://www.jumia.com.eg/slp/floating-shelf-wood-plank/'},
+ {id:'s8',n:'لمبة مكتب LED صغيرة USB',w:'جوميا',a:43,b:90,u:'https://www.jumia.com.eg/ar/mlp-small-bulb/'},
+ {id:'s9',n:'فيري لايت 10 متر',w:'جوميا. على ماسورة الستارة أو فوق المكتب',a:135,b:150,u:'https://www.jumia.com.eg/ar/100-led-light-string-10m-generic-mpg728403.html'},
+ {id:'s10',n:'رول ورق لاصق للدولاب الأزرق (60سم×5م)',w:'جوميا، غالبًا محتاجين رولين',a:155,b:440,u:'https://www.jumia.com.eg/slp/stick-on-vinyl-floor'}
+];
+let chk={},done={};try{chk=JSON.parse(localStorage.getItem('room-chk2'))||{};done=JSON.parse(localStorage.getItem('room-done2'))||{}}catch(e){}
+function st(){try{localStorage.setItem('room-chk2',JSON.stringify(chk));localStorage.setItem('room-done2',JSON.stringify(done))}catch(e){}}
+const f=n=>n.toLocaleString('en-US');
+function sdraw(){let lo=0,hi=0;$('shopl').innerHTML=shop.map(s=>{if(s.g)return'<h3 class="grp">'+s.g+'</h3>';const c=!!chk[s.id];if(c){lo+=s.a;hi+=s.b}
+ return `<label class="item"><input type="checkbox" id="${s.id}" ${c?'checked':''}><span><b>${s.n}</b><small>${s.w}</small><a href="${s.u}" target="_blank" rel="noopener">شوفيه</a></span><span class="pr">${s.a===s.b?f(s.a):f(s.a)+'–'+f(s.b)}</span></label>`}).join('');
+ $('tot').textContent=(lo===hi?f(lo):f(lo)+' – '+f(hi))+' جنيه';
+ shop.forEach(s=>s.id&&$(s.id).addEventListener('change',e=>{chk[s.id]=e.target.checked;st();sdraw()}))}
+
+const free=[
+ ['الفوتيه يطلع','ده أكبر حاجة بتاكل أرض في الأوضة، وهو واقف في نص الممر. لو طلع برة الأوضة وحبيبة قعدت على كرسي عادي بيدخل تحت المكتب، الأرض بتفضى من غير ما تشتروا حاجة.'],
+ ['الكراسي تحت المكتب','بعد المذاكرة الكرسي يدخل تحت المكتب، ولو كرسيك بيتطبق اطبقيه. دي وحدها بتفضّي بلاطة كاملة.'],
+ ['مفيش حاجة على الأرض','الشنط تتحط تحت المكتب أو تتعلق، ومفيش حاجة في فتحة الباب ولا قدام التسريحة.'],
+ ['شيلي الكرانيش','الكشكشة اللي فوق الستارة بتقصّر الحيطة. من غيرها الأوضة هتبان أعلى، حتى قبل ما الستارة الجديدة تيجي.'],
+ ['التسريحة للعطور بس','الكتب والكراسات تروح الدولاب أو المكتب، والرخامة تفضل فاضية. السطح الفاضي بيحسس إن الأوضة أوسع.'],
+ ['يوم تفضية الكراكيب','درجين الكومودينو اللي تحت وضلفة التسريحة: اللي متستعملش من سنة يطلع برة الأوضة.']
+];
+$('freel').innerHTML=free.map(x=>`<div><b>${x[0]}</b><p style="margin:.3em 0 0">${x[1]}</p></div>`).join('');
+
+const steps=[
+ ['قيسي بالمتر','المسافة بين السريرين بالظبط من خشب لخشب. ده المقاس اللي المكتب لازم ميعدّيهوش.'],
+ ['الفوتيه يطلع','وهاتي كرسي عادي من البيت لحبيبة.'],
+ ['فضّي الكراكيب','الترابيزة والأدراج وضلفة التسريحة: اللي يفضل، واللي يطلع، واللي يترمي.'],
+ ['شيلي الكرانيش','واغسلي الشيش والشباك وهي مشالة.'],
+ ['المكتب','لو هتجيبوا مكتب، اطلبيه على المقاس. لحد ما ييجي، الترابيزة تفضل مكانها.'],
+ ['الشنط','تحت المكتب، أو على شماعة لاصقة على جنب الدولاب.'],
+ ['الستاير','لما الميزانية تسمح: قطيفة، وتتعلق أعلى من الشباك وتنزل لحد الأرض.'],
+ ['صوّري قبل وبعد','من نفس المكان اللي صوّرتي منه الفيديو.']
+];
+$('stepsl').innerHTML=steps.map((s,i)=>`<li><label><input type="checkbox" id="d${i}" ${done['d'+i]?'checked':''}><span><b>${i+1}. ${s[0]}</b><br>${s[1]}</span></label></li>`).join('');
+steps.forEach((s,i)=>$('d'+i).addEventListener('change',e=>{done['d'+i]=e.target.checked;st()}));
+
+sdraw();cdraw();setMode('a');
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));</script>
+</body>
+</html>
