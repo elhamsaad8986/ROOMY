@@ -1,5 +1,5 @@
 // غيّري الرقم ده (v1 → v2) كل ما تعدّلي في الصفحة، عشان الموبايلات تاخد النسخة الجديدة
-const CACHE = 'room-app-v2';
+const CACHE = 'room-app-v3';
 const FILES = [
   './', 'index.html', 'manifest.json', 'cairo.css',
   'cairo-arabic.woff2', 'cairo-latin.woff2', 'cairo-latin-ext.woff2',
